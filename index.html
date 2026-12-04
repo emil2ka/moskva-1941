@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070605" />
+  <meta name="description" content="3D-хроника о битве за Москву и казахстанцах, защищавших столицу" />
+  <title>Москва, 1941 — казахстанцы на подступах к столице</title>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div id="scrim"></div>
+  <div id="labels"></div>
+
+  <header id="top">
+    <div class="brand"><i></i><b>Москва 1941</b><span id="part">На фронт</span></div>
+    <div class="tools">
+      <button id="b-sound" title="Звук (M)">Звук</button>
+      <button id="b-full" title="На весь экран (F)" aria-label="На весь экран">⛶</button>
+      <button id="b-help" title="Управление" aria-label="Управление">?</button>
+    </div>
+  </header>
+
+  <aside id="panel">
+    <div class="date" id="p-date"></div>
+    <h2 id="p-title"></h2>
+    <p id="p-text"></p>
+    <div id="p-stat" hidden><div class="n"><span id="p-num"></span><i id="p-unit"></i></div><div class="c" id="p-cap"></div></div>
+    <blockquote id="p-quote" hidden><p id="q-t"></p><cite id="q-by"></cite></blockquote>
+    <div id="p-chips" hidden></div>
+    <div id="p-names" hidden></div>
+    <div id="p-end" hidden><button class="btn" id="b-restart">Смотреть сначала</button><button class="btn ghost" id="b-src">Источники</button></div>
+  </aside>
+
+  <aside id="card" class="hide">
+    <button id="c-x" aria-label="Закрыть">✕</button>
+    <div class="role" id="c-role"></div>
+    <h3 id="c-title"></h3>
+    <p id="c-text"></p>
+  </aside>
+
+  <nav id="nav">
+    <div id="num">01 / 11</div>
+    <div id="rail"></div>
+    <div class="arrows">
+      <button class="btn ghost" id="b-prev" aria-label="Назад">←</button>
+      <button class="btn" id="b-next">Дальше →</button>
+    </div>
+  </nav>
+
+  <div id="intro">
+    <div class="in">
+      <div class="k">Участие казахстанцев в Великой Отечественной войне</div>
+      <h1>Москва<em>1941</em></h1>
+      <p>Хроника битвы за столицу и казахстанцы на её подступах</p>
+      <button class="btn big" id="go">Смотреть хронику →</button>
+      <div class="tip">дальше — стрелки, пробел или свайп · мышью можно осмотреться</div>
+    </div>
+  </div>
+
+  <div id="wipe"><div><span id="w-k"></span><h2 id="w-t"></h2><i id="w-s"></i></div></div>
+
+  <div id="sources" class="modal hide"><div class="box"><button class="x" aria-label="Закрыть">✕</button><h3>Источники</h3><ul id="src-list"></ul><p>Сцены и фигуры — художественная 3D-реконструкция, а не точные копии мест и людей. Положение частей на карте приблизительное.</p></div></div>
+  <div id="help" class="modal hide"><div class="box"><button class="x" aria-label="Закрыть">✕</button><h3>Управление</h3>
+    <ul class="keys">
+      <li><kbd>→</kbd> <kbd>Пробел</kbd> следующая глава</li>
+      <li><kbd>←</kbd> назад</li>
+      <li><kbd>F</kbd> на весь экран</li>
+      <li><kbd>M</kbd> звук</li>
+      <li><kbd>H</kbd> убрать весь текст</li>
+      <li><kbd>B</kbd> чёрный экран</li>
+      <li>Мышь: тянуть — осмотреться, двойной клик — вернуть кадр</li>
+      <li>Телефон: свайп — главы, медленно тянуть — осмотреться, щипок — приблизить</li>
+    </ul></div></div>
+
+  <div id="black"></div>
+
+  <div id="loader">
+    <div class="t">Москва <em>1941</em></div>
+    <div class="line"><i id="bar"></i></div>
+    <div class="s" id="load-note">заряжаем плёнку: эшелоны, окопы, Красную площадь…</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
